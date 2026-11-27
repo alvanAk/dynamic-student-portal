@@ -36,3 +36,51 @@ if (registrationForm) {
     });
 
 }
+
+const students = [
+    "Alvan",
+    "John",
+    "Mary",
+    "Brian",
+    "Alice"
+];
+
+function addStudentToPage(name) {
+
+    const listItem = document.createElement("li");
+
+    listItem.textContent = name;
+
+    document.getElementById("student-list").appendChild(listItem);
+
+    return listItem;
+}
+
+
+function displayAllStudents(students) {
+
+    const studentList = document.getElementById("student-list");
+
+    studentList.innerHTML = "";
+
+    
+    for (let i = 0; i < students.length; i++) {
+
+        addStudentToPage(students[i]);
+
+    }
+
+}
+
+
+const showStudentsButton = document.getElementById("show-students");
+
+if (showStudentsButton) {
+
+    showStudentsButton.addEventListener("click", function() {
+
+        displayAllStudents(students);
+
+    });
+
+}
