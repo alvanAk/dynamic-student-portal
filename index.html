@@ -29,21 +29,37 @@
     </header>
 
     <!-- Main content -->
-    <main>
-        <h2>Welcome to Our Student Portal</h2>
+    
+<main>
 
-        <p>
-            Welcome to the Dynamic Student Portal.
-            This platform provides students with access
-            to academic information, class timetables
-            and student registration services.
-        </p>
+    <div class="home-layout">
+
+        <!-- Welcome text -->
+        <section class="welcome-text">
+
+            <h2>Welcome to Our Student Portal</h2>
+
+            <p>
+                Welcome to the Dynamic Student Portal.
+                This platform provides students with
+                access to academic information, class
+                timetables and student registration services.
+            </p>
+
+        </section>
 
         <!-- Banner image -->
-        <img src="images/banner.jpg"
-             alt="Students learning together"
-             width="600">
-    </main>
+        <section class="welcome-image">
+
+            <img src="images/banner.jpg"
+                 alt="Students learning together">
+
+        </section>
+
+    </div>
+
+</main>
+
 
     <!-- Footer section -->
     <footer>
@@ -52,3 +68,35 @@
 
 </body>
 </html>
+
+
+.home-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: center;
+    padding: 20px;
+}
+
+
+.welcome-text {
+    padding: 20px;
+}
+
+.welcome-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+@media (max-width: 768px) {
+
+    .home-layout {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        flex-wrap: wrap;
+    }
+
+}
