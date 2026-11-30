@@ -1,0 +1,28 @@
+
+[
+    {
+        "name": "Alvan",
+        "course": "Information Technology",
+        "year": 2
+    },
+    {
+        "name": "John",
+        "course": "Computer Science",
+        "year": 1
+    },
+    {
+        "name": "Mary",
+        "course": "Business Information Technology",
+        "year": 2
+    },
+    {
+        "name": "Brian",
+        "course": "Information Science",
+        "year": 3
+    },
+    {
+        "name": "Alice",
+        "course": "Data Science",
+        "year": 1
+    }
+]

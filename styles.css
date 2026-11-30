@@ -112,3 +112,26 @@ footer {
     text-align: center;
     padding: 15px;
 }
+
+
+.students-section {
+    padding: 20px;
+    margin: 20px;
+    background-color: white;
+    border-radius: 10px;
+}
+
+.students-section h2 {
+    color: #1e3a5f;
+}
+
+#student-list {
+    margin-top: 20px;
+    padding-left: 25px;
+}
+
+#student-list li {
+    padding: 8px;
+    border-bottom: 1px solid #ddd;
+}
+

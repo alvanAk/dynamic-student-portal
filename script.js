@@ -37,24 +37,19 @@ if (registrationForm) {
 
 }
 
-const students = [
-    "Alvan",
-    "John",
-    "Mary",
-    "Brian",
-    "Alice"
-];
 
-function addStudentToPage(name) {
+function addStudentToPage(student) {
 
     const listItem = document.createElement("li");
 
-    listItem.textContent = name;
+    listItem.textContent = student.name + " - " + student.course + " - Year " + student.year;
 
     document.getElementById("student-list").appendChild(listItem);
 
     return listItem;
 }
+
+
 
 
 function displayAllStudents(students) {
@@ -63,7 +58,9 @@ function displayAllStudents(students) {
 
     studentList.innerHTML = "";
 
-    
+    document.getElementById("student-count").textContent =
+        "Total Students: " + students.length;
+
     for (let i = 0; i < students.length; i++) {
 
         addStudentToPage(students[i]);
@@ -73,14 +70,47 @@ function displayAllStudents(students) {
 }
 
 
-const showStudentsButton = document.getElementById("show-students");
 
-if (showStudentsButton) {
 
-    showStudentsButton.addEventListener("click", function() {
+function loadStudents() {
 
-        displayAllStudents(students);
+    fetch("students.json")
 
-    });
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Failed to load student data");
+            }
+
+            return response.json();
+        })
+
+        .then(data => {
+            displayAllStudents(data);
+        })
+
+        .catch(error => {
+
+            console.error("Error:", error);
+
+            document.getElementById("student-count").textContent =
+                "Total Students: 0";
+
+            document.getElementById("student-list").innerHTML =
+                "<li>Unable to load student data.</li>";
+
+        });
+}
+
+if (document.getElementById("student-list")) {
+
+    loadStudents();
+
+    const showStudentsButton =
+        document.getElementById("show-students");
+
+    if (showStudentsButton) {
+        showStudentsButton.addEventListener("click", loadStudents);
+    }
 
 }
+
